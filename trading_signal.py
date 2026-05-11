@@ -24,7 +24,7 @@ def format_headlines(headlines):
 def get_trading_signal(headlines):
     prompt = f"""You are an experienced stock market analyst specialising in BSE listed companies.
 
-A trader is actively trading in the energy and metals sectors on the BSE.
+A trader is actively trading in the realestate and defence sectors on the BSE.
 
 Here are today's latest news headlines relevant to these sectors:
 {format_headlines(headlines)}
@@ -33,7 +33,7 @@ Based on these headlines analyse the overall market sentiment and give:
 1. Signal: Either BULL or BEAR (one word, in caps)
 2. Confidence: High, Medium, or Low
 3. Reasoning: 3 bullet points explaining why, based on the headlines
-4. One specific thing to watch in the energy or metals sector today
+4. One specific thing to watch in the realestate or defence sector today
 
 Be direct. Think like a trader not a journalist."""
 
@@ -47,10 +47,10 @@ Be direct. Think like a trader not a journalist."""
 
 print("Fetching headlines...\n")
 
-energy_headlines = fetch_headlines("BSE energy sector India")
-metals_headlines = fetch_headlines("BSE metals sector India")
+realestate_headlines = fetch_headlines("Indian real estate stocks DLF Godrej Properties")
+defence_headlines = fetch_headlines("India defence stocks HAL BEL Mazagon")
 
-all_headlines = energy_headlines + metals_headlines
+all_headlines = realestate_headlines + defence_headlines
 all_headlines = all_headlines[:15]
 
 print(f"Found {len(all_headlines)} headlines\n")
